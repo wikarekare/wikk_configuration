@@ -2,13 +2,12 @@
 require_relative '../lib/wikk_configuration.rb' # For preinstall testing
 # require 'wikk_configuration.rb' #For post install testing
 require 'pp'
-include WIKK
 
 # Provides a self test of this class, by reading the test configuration file.
 #  and attempting to access configuration items as methods.
 def test(config_file)
   puts "creating config from '#{config_file}'"
-  config = Configuration.new(config_file)
+  config = WIKK::Configuration.new(config_file)
 
   puts '****** Dump config using to_s *********'
   pp config
@@ -54,27 +53,37 @@ def test(config_file)
     'deeper' => { 'hash' => { 'array' => [ 0, 1, 2, 3, 4 ] } }
   }
   puts 'creating config from hash'
-  config_hash_source = Configuration.new(hash_source)
+  config_hash_source = WIKK::Configuration.new(hash_source)
   puts '****** Dump config using to_s *********'
   pp config
   puts '******Numeric from hashed source *********'
   puts "numeric is of class: #{config_hash_source.numeric.class}"
   puts "config_hash_source.numeric => #{config_hash_source.numeric}"
+  puts "done"
 end
 
-def test_save(config_file)
-  puts "test_save: creating config from '#{config_file}'"
-  config = Configuration.new(config_file)
-  config.save(__dir__ + '/conf_out')
+def test_save(config_file, content)
+  puts "test_save: creating config file '#{config_file}' from \n"
+  p content
+  config = WIKK::Configuration.new(content)
+  config.save("#{__dir__}/#{config_file}.out")
 end
 
-puts 'Start'
+puts 'Standard JSON **********'
 begin
   test(__dir__ + '/conf.json')
 rescue StandardError => e
   puts "Error: #{e}"
 end
+puts '##########################################'
+puts 'Non-Standard JSON with comments **********'
 begin
+  test(__dir__ + '/conf-with-comments.json')
+rescue StandardError => e
+  puts "Error: #{e}"
+end
+begin
+  puts '##########################################'
   test_json = {
     base_directory: '/usr/local/random',
     hello: [ 0, 1, 2, 3, 4 ],
@@ -85,7 +94,13 @@ begin
     deep: { array: [ 0, 1, 2, 3, 4 ], hash: { '0': 0, '1': 1, '2': 2 } },
     deeper: { hash: { array: [ 0, 1, 2, 3, 4 ] } }
   }
-  test_save(test_json)
+  test_save("generated_test_json", test_json)
+  puts 'Reload saved test **********'
+  begin
+    test(__dir__ + '/generated_test_json.out')
+  rescue StandardError => e
+    puts "Error: #{e}"
+  end
 rescue StandardError => e
   puts "Error: #{e}"
 end
