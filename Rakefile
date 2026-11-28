@@ -15,13 +15,15 @@ Hoe.plugin :yard
 
 Hoe.spec 'wikk_configuration' do
   self.readme_file = "README.md"
-  self.developer( "Rob Burrowes","r.burrowes@auckland.ac.nz")
+  self.developer( "Rob Burrowes","rob@burrowes.org")
+  self.homepage = 'https://github.com/wikarekare/wikk_configuration'
   remote_rdoc_dir = '' # Release to root
 
   self.yard_title = 'wikk_configuration'
   self.yard_options = ['--markup', 'markdown', '--protected']
 
   self.dependency "wikk_json", "~> 0.1.0"
+  self.dependency "json", ">= 2.20.0"
 end
 
 

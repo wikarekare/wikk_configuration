@@ -3,5 +3,9 @@ Manifest.txt
 README.md
 Rakefile
 lib/wikk_configuration.rb
-test/manualtest.rb
-test/conf.json
+test/conf/conf-with-comments.json
+test/conf/conf.json
+test/common_tests.rb
+test/test_wikk_configuration_commented.rb
+test/test_wikk_configuration_save.rb
+test/test_wikk_configuration_uncommented.rb

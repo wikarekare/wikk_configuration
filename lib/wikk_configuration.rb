@@ -14,7 +14,7 @@ module WIKK
     #
     # @param [String|Hash] filename The Json file or a Ruby Hash, equivalent to the json
     # @return [Configuration]
-    def initialize(filename = "#{File.dirname(__FILE__)}/../conf/config.json")
+    def initialize(filename)
       if filename.instance_of?(Hash)
         @filename = nil
         @pjson = filename
