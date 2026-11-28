@@ -10,9 +10,9 @@
   
 </title>
 
-  <link rel="stylesheet" href="../css/style.css" type="text/css" />
+  <link rel="stylesheet" href="../css/style.css" type="text/css">
 
-  <link rel="stylesheet" href="../css/common.css" type="text/css" />
+  <link rel="stylesheet" href="../css/common.css" type="text/css">
 
 <script type="text/javascript">
   pathId = "WIKK::Configuration";
@@ -27,6 +27,8 @@
 
   </head>
   <body>
+    <div id="main_progress" aria-hidden="true"></div>
+
     <div class="nav_wrap">
       <iframe id="nav" src="../class_list.html?1"></iframe>
       <div id="resizer"></div>
@@ -94,16 +96,17 @@
   
   <dl>
     <dt>Defined in:</dt>
-    <dd>lib/wikk_configuration.rb</dd>
+    <dd>lib/wikk_configuration.rb
+</dd>
   </dl>
   
 </div>
 
 <h2>Overview</h2><div class="docstring">
   <div class="discussion">
-    
-<p>Reads json configuration and provides access to the configuration data as method calls.  @attr_accessor pjson [Hash] Raw hash created from reading the json file</p>
-
+    <p>Reads json configuration and provides access to the configuration data
+as method calls.
+@attr_accessor pjson [Hash] Raw hash created from reading the json file</p>
 
   </div>
 </div>
@@ -122,7 +125,7 @@
         <dt id="VERSION-constant" class="">VERSION =
           
         </dt>
-        <dd><pre class="code"><span class='tstring'><span class='tstring_beg'>&#39;</span><span class='tstring_content'>0.1.3</span><span class='tstring_end'>&#39;</span></span></pre></dd>
+        <dd><pre class="code"><span class='tstring'><span class='tstring_beg'>&#39;</span><span class='tstring_content'>0.1.6</span><span class='tstring_end'>&#39;</span></span></pre></dd>
       
     </dl>
   
@@ -153,9 +156,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Returns the value of attribute pjson.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Returns the value of attribute pjson.</p></div></span>
   
 </li>
 
@@ -176,7 +177,51 @@
         <li class="public ">
   <span class="summary_signature">
     
-      <a href="#initialize-instance_method" title="#initialize (instance method)">#<strong>initialize</strong>(filename = &quot;#{File.dirname(__FILE__)}/../conf/config.json&quot;)  &#x21d2; Configuration </a>
+      <a href="#[]-instance_method" title="#[] (instance method)">#<strong>[]</strong>(key)  &#x21d2; Object </a>
+    
+
+    
+  </span>
+  
+  
+  
+  
+  
+  
+  
+
+  
+    <span class="summary_desc"><div class='inline'></div></span>
+  
+</li>
+
+      
+        <li class="public ">
+  <span class="summary_signature">
+    
+      <a href="#[]=-instance_method" title="#[]= (instance method)">#<strong>[]=</strong>(key, value)  &#x21d2; Object </a>
+    
+
+    
+  </span>
+  
+  
+  
+  
+  
+  
+  
+
+  
+    <span class="summary_desc"><div class='inline'></div></span>
+  
+</li>
+
+      
+        <li class="public ">
+  <span class="summary_signature">
+    
+      <a href="#initialize-instance_method" title="#initialize (instance method)">#<strong>initialize</strong>(filename)  &#x21d2; Configuration </a>
     
 
     
@@ -192,9 +237,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Creates an instance of Configuration from a json file.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Creates an instance of Configuration from a json file.</p></div></span>
   
 </li>
 
@@ -216,9 +259,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Default handler to map json configuration names to method names.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Default handler to map json configuration names to method names.</p></div></span>
   
 </li>
 
@@ -240,9 +281,29 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Provides a test for a method named after a json configuration item exists.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Provides a test for a method named after a json configuration item exists.</p></div></span>
+  
+</li>
+
+      
+        <li class="public ">
+  <span class="summary_signature">
+    
+      <a href="#respond_to_missing%3F-instance_method" title="#respond_to_missing? (instance method)">#<strong>respond_to_missing?</strong>(symbol, include_private = false)  &#x21d2; Boolean </a>
+    
+
+    
+  </span>
+  
+  
+  
+  
+  
+  
+  
+
+  
+    <span class="summary_desc"><div class='inline'><p>Also need to respond to missing for calls we accept.</p></div></span>
   
 </li>
 
@@ -264,9 +325,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Write Json config file.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Write Json config file.</p></div></span>
   
 </li>
 
@@ -288,14 +347,13 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Config to string.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Config to string.</p></div></span>
   
 </li>
 
       
     </ul>
+    
   
 
 <div id="constructor_details" class="method_details_list">
@@ -304,7 +362,7 @@
     <div class="method_details first">
   <h3 class="signature first" id="initialize-instance_method">
   
-    #<strong>initialize</strong>(filename = &quot;#{File.dirname(__FILE__)}/../conf/config.json&quot;)  &#x21d2; <tt><span class='object_link'><a href="" title="WIKK::Configuration (class)">Configuration</a></span></tt> 
+    #<strong>initialize</strong>(filename)  &#x21d2; <tt><span class='object_link'><a href="" title="WIKK::Configuration (class)">Configuration</a></span></tt> 
   
 
   
@@ -312,9 +370,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Creates an instance of Configuration from a json file</p>
-
+    <p>Creates an instance of Configuration from a json file</p>
 
   </div>
 </div>
@@ -330,13 +386,9 @@
         <span class='type'>(<tt>String|Hash</tt>)</span>
       
       
-        <em class="default">(defaults to: <tt>&quot;#{File.dirname(__FILE__)}/../conf/config.json&quot;</tt>)</em>
-      
       
         &mdash;
-        <div class='inline'>
-<p>The Json file or a Ruby Hash, equivalent to the json</p>
-</div>
+        <div class='inline'><p>The Json file or a Ruby Hash, equivalent to the json</p></div>
       
     </li>
   
@@ -363,14 +415,14 @@
     <td>
       <pre class="code"><span class="info file"># File 'lib/wikk_configuration.rb', line 17</span>
 
-<span class='kw'>def</span> <span class='id identifier rubyid_initialize'>initialize</span><span class='lparen'>(</span><span class='id identifier rubyid_filename'>filename</span><span class='op'>=</span><span class='tstring'><span class='tstring_beg'>&quot;</span><span class='embexpr_beg'>#{</span><span class='const'>File</span><span class='period'>.</span><span class='id identifier rubyid_dirname'>dirname</span><span class='lparen'>(</span><span class='kw'>__FILE__</span><span class='rparen'>)</span><span class='embexpr_end'>}</span><span class='tstring_content'>/../conf/config.json</span><span class='tstring_end'>&quot;</span></span><span class='rparen'>)</span>
-  <span class='kw'>if</span> <span class='id identifier rubyid_filename'>filename</span><span class='period'>.</span><span class='id identifier rubyid_class'>class</span> <span class='op'>==</span> <span class='const'>Hash</span>
+<span class='kw'>def</span> <span class='id identifier rubyid_initialize'>initialize</span><span class='lparen'>(</span><span class='id identifier rubyid_filename'>filename</span><span class='rparen'>)</span>
+  <span class='kw'>if</span> <span class='id identifier rubyid_filename'>filename</span><span class='period'>.</span><span class='id identifier rubyid_instance_of?'>instance_of?</span><span class='lparen'>(</span><span class='const'>Hash</span><span class='rparen'>)</span>
     <span class='ivar'>@filename</span> <span class='op'>=</span> <span class='kw'>nil</span>
     <span class='ivar'>@pjson</span> <span class='op'>=</span> <span class='id identifier rubyid_filename'>filename</span>
   <span class='kw'>else</span>
-    <span class='ivar'>@filename</span> <span class='op'>=</span> <span class='id identifier rubyid_filename'>filename</span> 
+    <span class='ivar'>@filename</span> <span class='op'>=</span> <span class='id identifier rubyid_filename'>filename</span>
     <span class='id identifier rubyid_json'>json</span> <span class='op'>=</span> <span class='const'>File</span><span class='period'>.</span><span class='id identifier rubyid_read'>read</span><span class='lparen'>(</span><span class='id identifier rubyid_filename'>filename</span><span class='rparen'>)</span>
-    <span class='ivar'>@pjson</span> <span class='op'>=</span> <span class='const'>JSON</span><span class='period'>.</span><span class='id identifier rubyid_parse'>parse</span><span class='lparen'>(</span><span class='id identifier rubyid_json'>json</span><span class='rparen'>)</span>
+    <span class='ivar'>@pjson</span> <span class='op'>=</span> <span class='const'>JSON</span><span class='period'>.</span><span class='id identifier rubyid_parse'>parse</span><span class='lparen'>(</span><span class='id identifier rubyid_json'>json</span><span class='comma'>,</span> <span class='label'>allow_comments:</span> <span class='kw'>true</span><span class='comma'>,</span> <span class='label'>symbolize_names:</span> <span class='kw'>true</span><span class='rparen'>)</span>
   <span class='kw'>end</span>
 <span class='kw'>end</span></pre>
     </td>
@@ -400,14 +452,10 @@
     
   <div class="note notetag">
     <strong>Note:</strong>
-    <div class='inline'>
-<p>Be aware of the possibility of name conflicts between built in class methods an configuration items defined in the json file)</p>
-</div>
+    <div class='inline'><p>Be aware of the possibility of name conflicts between built in class methods an configuration items defined in the json file)</p></div>
   </div>
 
-
 <p>Default handler to map json configuration names to method names</p>
-
 
   </div>
 </div>
@@ -425,9 +473,7 @@
       
       
         &mdash;
-        <div class='inline'>
-<p>The method name that maps to a json configuration item</p>
-</div>
+        <div class='inline'><p>The method name that maps to a json configuration item</p></div>
       
     </li>
   
@@ -441,9 +487,7 @@
       
       
         &mdash;
-        <div class='inline'>
-<p>Not used, but would hold arguments to the method call. Should be zero length for our methods.</p>
-</div>
+        <div class='inline'><p>Not used, but would hold arguments to the method call. Should be zero length for our methods.</p></div>
       
     </li>
   
@@ -457,9 +501,7 @@
       
       
         &mdash;
-        <div class='inline'>
-<p>Not used, but would be a code block supplied to the method.</p>
-</div>
+        <div class='inline'><p>Not used, but would be a code block supplied to the method.</p></div>
       
     </li>
   
@@ -476,9 +518,7 @@
       
       
         &mdash;
-        <div class='inline'>
-<p>the data associated with the json name, (hence method name) in the configuration file.</p>
-</div>
+        <div class='inline'><p>the data associated with the json name, (hence method name) in the configuration file.</p></div>
       
     </li>
   
@@ -490,29 +530,27 @@
       <pre class="lines">
 
 
-45
-46
-47
-48
-49
-50
-51
-52
-53
-54</pre>
+58
+59
+60
+61
+62
+63
+64
+65
+66</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/wikk_configuration.rb', line 45</span>
+      <pre class="code"><span class="info file"># File 'lib/wikk_configuration.rb', line 58</span>
 
-<span class='kw'>def</span> <span class='id identifier rubyid_method_missing'>method_missing</span><span class='lparen'>(</span><span class='id identifier rubyid_symbol'>symbol</span> <span class='comma'>,</span> <span class='op'>*</span><span class='id identifier rubyid_args'>args</span><span class='comma'>,</span> <span class='op'>&amp;</span><span class='id identifier rubyid_block'>block</span><span class='rparen'>)</span>
-  <span class='id identifier rubyid_s'>s</span> <span class='op'>=</span> <span class='id identifier rubyid_symbol'>symbol</span><span class='period'>.</span><span class='id identifier rubyid_to_s'>to_s</span>
-  <span class='kw'>if</span> <span class='ivar'>@pjson</span><span class='lbracket'>[</span><span class='id identifier rubyid_s'>s</span><span class='rbracket'>]</span> <span class='op'>!=</span> <span class='kw'>nil</span>
-    <span class='kw'>return</span> <span class='ivar'>@pjson</span><span class='lbracket'>[</span><span class='id identifier rubyid_s'>s</span><span class='rbracket'>]</span>
-  <span class='kw'>elsif</span> <span class='id identifier rubyid_s'>s</span><span class='lbracket'>[</span><span class='op'>-</span><span class='int'>1</span><span class='comma'>,</span><span class='int'>1</span><span class='rbracket'>]</span> <span class='op'>==</span> <span class='tstring'><span class='tstring_beg'>&quot;</span><span class='tstring_content'>=</span><span class='tstring_end'>&quot;</span></span>
-    <span class='ivar'>@pjson</span><span class='lbracket'>[</span><span class='id identifier rubyid_s'>s</span><span class='lbracket'>[</span><span class='int'>0</span><span class='op'>..</span><span class='op'>-</span><span class='int'>2</span><span class='rbracket'>]</span><span class='rbracket'>]</span> <span class='op'>=</span> <span class='id identifier rubyid_args'>args</span><span class='lbracket'>[</span><span class='int'>0</span><span class='rbracket'>]</span>
+<span class='kw'>def</span> <span class='id identifier rubyid_method_missing'>method_missing</span><span class='lparen'>(</span><span class='id identifier rubyid_symbol'>symbol</span><span class='comma'>,</span> <span class='op'>*</span><span class='id identifier rubyid_args'>args</span><span class='comma'>,</span> <span class='op'>&amp;</span><span class='id identifier rubyid_block'>block</span><span class='rparen'>)</span>
+  <span class='kw'>if</span> <span class='ivar'>@pjson</span><span class='lbracket'>[</span><span class='id identifier rubyid_symbol'>symbol</span><span class='period'>.</span><span class='id identifier rubyid_to_sym'>to_sym</span><span class='rbracket'>]</span> <span class='op'>!=</span> <span class='kw'>nil</span>
+    <span class='kw'>return</span> <span class='ivar'>@pjson</span><span class='lbracket'>[</span><span class='id identifier rubyid_symbol'>symbol</span><span class='period'>.</span><span class='id identifier rubyid_to_sym'>to_sym</span><span class='rbracket'>]</span>
+  <span class='kw'>elsif</span> <span class='ivar'>@pjson</span><span class='lbracket'>[</span><span class='lparen'>(</span><span class='id identifier rubyid_s'>s</span> <span class='op'>=</span> <span class='id identifier rubyid_symbol'>symbol</span><span class='period'>.</span><span class='id identifier rubyid_to_s'>to_s</span><span class='period'>.</span><span class='id identifier rubyid_gsub'>gsub</span><span class='lparen'>(</span><span class='tstring'><span class='tstring_beg'>&#39;</span><span class='tstring_content'>=</span><span class='tstring_end'>&#39;</span></span><span class='comma'>,</span> <span class='tstring'><span class='tstring_beg'>&#39;</span><span class='tstring_end'>&#39;</span></span><span class='rparen'>)</span><span class='period'>.</span><span class='id identifier rubyid_to_sym'>to_sym</span><span class='rparen'>)</span> <span class='rbracket'>]</span>
+    <span class='ivar'>@pjson</span><span class='lbracket'>[</span><span class='id identifier rubyid_s'>s</span><span class='rbracket'>]</span> <span class='op'>=</span> <span class='id identifier rubyid_args'>args</span><span class='lbracket'>[</span><span class='int'>0</span><span class='rbracket'>]</span>
   <span class='kw'>else</span>
     <span class='kw'>super</span>
-  <span class='kw'>end</span>     
+  <span class='kw'>end</span>
 <span class='kw'>end</span></pre>
     </td>
   </tr>
@@ -537,9 +575,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Returns the value of attribute pjson.</p>
-
+    <p>Returns the value of attribute pjson.</p>
 
   </div>
 </div>
@@ -575,7 +611,67 @@
 
     
       <div class="method_details first">
-  <h3 class="signature first" id="respond_to?-instance_method">
+  <h3 class="signature first" id="[]-instance_method">
+  
+    #<strong>[]</strong>(key)  &#x21d2; <tt>Object</tt> 
+  
+
+  
+
+  
+</h3><table class="source_code">
+  <tr>
+    <td>
+      <pre class="lines">
+
+
+43
+44
+45</pre>
+    </td>
+    <td>
+      <pre class="code"><span class="info file"># File 'lib/wikk_configuration.rb', line 43</span>
+
+<span class='kw'>def</span> <span class='op'>[]</span><span class='lparen'>(</span><span class='id identifier rubyid_key'>key</span><span class='rparen'>)</span>
+  <span class='ivar'>@pjson</span><span class='lbracket'>[</span><span class='id identifier rubyid_key'>key</span><span class='period'>.</span><span class='id identifier rubyid_to_sym'>to_sym</span><span class='rbracket'>]</span>
+<span class='kw'>end</span></pre>
+    </td>
+  </tr>
+</table>
+</div>
+    
+      <div class="method_details ">
+  <h3 class="signature " id="[]=-instance_method">
+  
+    #<strong>[]=</strong>(key, value)  &#x21d2; <tt>Object</tt> 
+  
+
+  
+
+  
+</h3><table class="source_code">
+  <tr>
+    <td>
+      <pre class="lines">
+
+
+47
+48
+49</pre>
+    </td>
+    <td>
+      <pre class="code"><span class="info file"># File 'lib/wikk_configuration.rb', line 47</span>
+
+<span class='kw'>def</span> <span class='op'>[]=</span><span class='lparen'>(</span><span class='id identifier rubyid_key'>key</span><span class='comma'>,</span> <span class='id identifier rubyid_value'>value</span><span class='rparen'>)</span>
+  <span class='ivar'>@pjson</span><span class='lbracket'>[</span><span class='id identifier rubyid_key'>key</span><span class='period'>.</span><span class='id identifier rubyid_to_sym'>to_sym</span><span class='rbracket'>]</span> <span class='op'>=</span> <span class='id identifier rubyid_value'>value</span>
+<span class='kw'>end</span></pre>
+    </td>
+  </tr>
+</table>
+</div>
+    
+      <div class="method_details ">
+  <h3 class="signature " id="respond_to?-instance_method">
   
     #<strong>respond_to?</strong>(symbol, include_private = false)  &#x21d2; <tt>Boolean</tt> 
   
@@ -588,14 +684,10 @@
     
   <div class="note notetag">
     <strong>Note:</strong>
-    <div class='inline'>
-<p>We need to define respond_to? as well as method_missing to satisfy tests in some libraries.</p>
-</div>
+    <div class='inline'><p>We need to define respond_to? as well as method_missing to satisfy tests in some libraries.</p></div>
   </div>
 
-
 <p>Provides a test for a method named after a json configuration item exists</p>
-
 
   </div>
 </div>
@@ -613,9 +705,7 @@
       
       
         &mdash;
-        <div class='inline'>
-<p>The method name we need to test exists</p>
-</div>
+        <div class='inline'><p>The method name we need to test exists</p></div>
       
     </li>
   
@@ -631,9 +721,7 @@
       
       
         &mdash;
-        <div class='inline'>
-<p>Extend the test to private methods</p>
-</div>
+        <div class='inline'><p>Extend the test to private methods</p></div>
       
     </li>
   
@@ -650,9 +738,7 @@
       
       
         &mdash;
-        <div class='inline'>
-<p>true if the method exists</p>
-</div>
+        <div class='inline'><p>true if the method exists</p></div>
       
     </li>
   
@@ -672,7 +758,59 @@
       <pre class="code"><span class="info file"># File 'lib/wikk_configuration.rb', line 34</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_respond_to?'>respond_to?</span><span class='lparen'>(</span><span class='id identifier rubyid_symbol'>symbol</span><span class='comma'>,</span> <span class='id identifier rubyid_include_private'>include_private</span> <span class='op'>=</span> <span class='kw'>false</span><span class='rparen'>)</span>
-  <span class='lparen'>(</span><span class='ivar'>@pjson</span><span class='lbracket'>[</span><span class='id identifier rubyid_s'>s</span> <span class='op'>=</span> <span class='id identifier rubyid_symbol'>symbol</span><span class='period'>.</span><span class='id identifier rubyid_to_s'>to_s</span><span class='rbracket'>]</span> <span class='op'>!=</span> <span class='kw'>nil</span><span class='rparen'>)</span> <span class='op'>||</span> <span class='lparen'>(</span><span class='id identifier rubyid_s'>s</span><span class='lbracket'>[</span><span class='op'>-</span><span class='int'>1</span><span class='comma'>,</span><span class='int'>1</span><span class='rbracket'>]</span> <span class='op'>==</span> <span class='tstring'><span class='tstring_beg'>&#39;</span><span class='tstring_content'>=</span><span class='tstring_end'>&#39;</span></span> <span class='op'>&amp;&amp;</span> <span class='ivar'>@pjson</span><span class='lbracket'>[</span><span class='id identifier rubyid_s'>s</span><span class='lbracket'>[</span><span class='int'>0</span><span class='op'>..</span><span class='op'>-</span><span class='int'>2</span><span class='rbracket'>]</span><span class='rbracket'>]</span> <span class='op'>!=</span> <span class='kw'>nil</span><span class='rparen'>)</span> <span class='op'>||</span> <span class='kw'>super</span><span class='lparen'>(</span><span class='id identifier rubyid_symbol'>symbol</span><span class='comma'>,</span> <span class='id identifier rubyid_include_private'>include_private</span><span class='rparen'>)</span>
+  <span class='lparen'>(</span><span class='ivar'>@pjson</span><span class='lbracket'>[</span><span class='id identifier rubyid_symbol'>symbol</span><span class='rbracket'>]</span> <span class='op'>!=</span> <span class='kw'>nil</span><span class='rparen'>)</span> <span class='op'>||</span> <span class='lparen'>(</span><span class='ivar'>@pjson</span><span class='lbracket'>[</span><span class='id identifier rubyid_symbol'>symbol</span><span class='period'>.</span><span class='id identifier rubyid_to_s'>to_s</span><span class='period'>.</span><span class='id identifier rubyid_gsub'>gsub</span><span class='lparen'>(</span><span class='tstring'><span class='tstring_beg'>&#39;</span><span class='tstring_content'>=</span><span class='tstring_end'>&#39;</span></span><span class='comma'>,</span> <span class='tstring'><span class='tstring_beg'>&#39;</span><span class='tstring_end'>&#39;</span></span><span class='rparen'>)</span><span class='period'>.</span><span class='id identifier rubyid_to_sym'>to_sym</span><span class='rbracket'>]</span> <span class='op'>!=</span> <span class='kw'>nil</span><span class='rparen'>)</span> <span class='op'>||</span> <span class='kw'>super</span><span class='lparen'>(</span><span class='id identifier rubyid_symbol'>symbol</span><span class='comma'>,</span> <span class='id identifier rubyid_include_private'>include_private</span><span class='rparen'>)</span>
+<span class='kw'>end</span></pre>
+    </td>
+  </tr>
+</table>
+</div>
+    
+      <div class="method_details ">
+  <h3 class="signature " id="respond_to_missing?-instance_method">
+  
+    #<strong>respond_to_missing?</strong>(symbol, include_private = false)  &#x21d2; <tt>Boolean</tt> 
+  
+
+  
+
+  
+</h3><div class="docstring">
+  <div class="discussion">
+    <p>Also need to respond to missing for calls we accept</p>
+
+  </div>
+</div>
+<div class="tags">
+  
+<p class="tag_title">Returns:</p>
+<ul class="return">
+  
+    <li>
+      
+      
+        <span class='type'>(<tt>Boolean</tt>)</span>
+      
+      
+      
+    </li>
+  
+</ul>
+
+</div><table class="source_code">
+  <tr>
+    <td>
+      <pre class="lines">
+
+
+39
+40
+41</pre>
+    </td>
+    <td>
+      <pre class="code"><span class="info file"># File 'lib/wikk_configuration.rb', line 39</span>
+
+<span class='kw'>def</span> <span class='id identifier rubyid_respond_to_missing?'>respond_to_missing?</span><span class='lparen'>(</span><span class='id identifier rubyid_symbol'>symbol</span><span class='comma'>,</span> <span class='id identifier rubyid_include_private'>include_private</span> <span class='op'>=</span> <span class='kw'>false</span><span class='rparen'>)</span>
+  <span class='lparen'>(</span><span class='ivar'>@pjson</span><span class='lbracket'>[</span><span class='id identifier rubyid_symbol'>symbol</span><span class='rbracket'>]</span> <span class='op'>!=</span> <span class='kw'>nil</span><span class='rparen'>)</span> <span class='op'>||</span> <span class='lparen'>(</span><span class='ivar'>@pjson</span><span class='lbracket'>[</span><span class='id identifier rubyid_symbol'>symbol</span><span class='period'>.</span><span class='id identifier rubyid_to_s'>to_s</span><span class='period'>.</span><span class='id identifier rubyid_gsub'>gsub</span><span class='lparen'>(</span><span class='tstring'><span class='tstring_beg'>&#39;</span><span class='tstring_content'>=</span><span class='tstring_end'>&#39;</span></span><span class='comma'>,</span> <span class='tstring'><span class='tstring_beg'>&#39;</span><span class='tstring_end'>&#39;</span></span><span class='rparen'>)</span><span class='period'>.</span><span class='id identifier rubyid_to_sym'>to_sym</span><span class='rbracket'>]</span> <span class='op'>!=</span> <span class='kw'>nil</span><span class='rparen'>)</span> <span class='op'>||</span> <span class='kw'>super</span><span class='lparen'>(</span><span class='id identifier rubyid_symbol'>symbol</span><span class='comma'>,</span> <span class='id identifier rubyid_include_private'>include_private</span><span class='rparen'>)</span>
 <span class='kw'>end</span></pre>
     </td>
   </tr>
@@ -690,9 +828,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Write Json config file. Either over the original, or a new file.</p>
-
+    <p>Write Json config file. Either over the original, or a new file.</p>
 
   </div>
 </div>
@@ -712,9 +848,7 @@
       
       
         &mdash;
-        <div class='inline'>
-<p>overrides @filename, if creating a new file.</p>
-</div>
+        <div class='inline'><p>overrides @filename, if creating a new file.</p></div>
       
     </li>
   
@@ -727,24 +861,20 @@
       <pre class="lines">
 
 
-59
-60
-61
-62
-63
-64
-65
-66</pre>
+71
+72
+73
+74
+75
+76</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/wikk_configuration.rb', line 59</span>
+      <pre class="code"><span class="info file"># File 'lib/wikk_configuration.rb', line 71</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_save'>save</span><span class='lparen'>(</span><span class='id identifier rubyid_filename'>filename</span> <span class='op'>=</span> <span class='kw'>nil</span><span class='rparen'>)</span>
   <span class='id identifier rubyid_filename'>filename</span> <span class='op'>||=</span> <span class='ivar'>@filename</span>
   <span class='kw'>if</span> <span class='id identifier rubyid_filename'>filename</span> <span class='op'>!=</span> <span class='kw'>nil</span>
-    <span class='const'>File</span><span class='period'>.</span><span class='id identifier rubyid_open'>open</span><span class='lparen'>(</span><span class='id identifier rubyid_filename'>filename</span> <span class='comma'>,</span> <span class='tstring'><span class='tstring_beg'>&quot;</span><span class='tstring_content'>w+</span><span class='tstring_end'>&quot;</span></span><span class='rparen'>)</span> <span class='kw'>do</span> <span class='op'>|</span><span class='id identifier rubyid_fd'>fd</span><span class='op'>|</span>
-      <span class='id identifier rubyid_fd'>fd</span><span class='period'>.</span><span class='id identifier rubyid_write'>write</span><span class='lparen'>(</span><span class='ivar'>@pjson</span><span class='period'>.</span><span class='id identifier rubyid_to_j'>to_j</span><span class='rparen'>)</span>
-    <span class='kw'>end</span>
+    <span class='const'>File</span><span class='period'>.</span><span class='id identifier rubyid_write'>write</span><span class='lparen'>(</span><span class='id identifier rubyid_filename'>filename</span><span class='comma'>,</span> <span class='ivar'>@pjson</span><span class='period'>.</span><span class='id identifier rubyid_to_j'>to_j</span><span class='rparen'>)</span>
   <span class='kw'>end</span>
 <span class='kw'>end</span></pre>
     </td>
@@ -763,9 +893,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Config to string</p>
-
+    <p>Config to string</p>
 
   </div>
 </div>
@@ -782,9 +910,7 @@
       
       
         &mdash;
-        <div class='inline'>
-<p>the configuration</p>
-</div>
+        <div class='inline'><p>the configuration</p></div>
       
     </li>
   
@@ -796,12 +922,12 @@
       <pre class="lines">
 
 
-71
-72
-73</pre>
+81
+82
+83</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/wikk_configuration.rb', line 71</span>
+      <pre class="code"><span class="info file"># File 'lib/wikk_configuration.rb', line 81</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_to_s'>to_s</span>
   <span class='ivar'>@pjson</span><span class='period'>.</span><span class='id identifier rubyid_to_s'>to_s</span>
@@ -816,9 +942,9 @@
 </div>
 
       <div id="footer">
-  Generated on Sun Oct 25 22:00:35 2020 by
-  <a href="http://yardoc.org" title="Yay! A Ruby Documentation Tool" target="_parent">yard</a>
-  0.9.25 (ruby-2.7.1).
+  Generated on Sun Nov 29 10:16:47 2026 by
+  <a href="https://yardoc.org" title="Yay! A Ruby Documentation Tool" target="_parent">yard</a>
+  0.9.46 (ruby-4.0.10).
 </div>
 
     </div>
