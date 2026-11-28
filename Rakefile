@@ -1,17 +1,26 @@
-#!/usr/local/bin/ruby
+#!/usr/bin/env rv run ruby
 # -*- ruby -*-
-require 'rubygems'
+
+# Hack to add back in has_rdoc until Hoe stops calling it.
+# It got deprecated in Ruby 4.0, being obsolete for years
+class Gem::Specification
+  def has_rdoc=(val); end
+end
+# hoe-yard is still calling exists?
+unless File.respond_to?(:exists?)
+  File.singleton_class.alias_method :exists?, :exist?
+end
 require 'hoe'
 Hoe.plugin :yard
 
-Hoe.spec 'wikk_configuration' do 
+Hoe.spec 'wikk_configuration' do
   self.readme_file = "README.md"
   self.developer( "Rob Burrowes","r.burrowes@auckland.ac.nz")
   remote_rdoc_dir = '' # Release to root
-  
+
   self.yard_title = 'wikk_configuration'
   self.yard_options = ['--markup', 'markdown', '--protected']
-  
+
   self.dependency "wikk_json", "~> 0.1.0"
 end
 
@@ -23,7 +32,7 @@ end
 #rake gem
 
 #create doc/
-#rake docs  
+#rake docs
 #In directory docs/
 #scp -r . rbur004@rubyforge.org:/var/www/gforge-projects/versioncheck/
 

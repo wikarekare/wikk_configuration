@@ -3,9 +3,9 @@
   "base_directory": "/usr/local/random",
   "hello": [ 0, 1, 2, 3 , 4 ], // Have a comment on a line
   "world": { "0": 0, "1": 1, "2": 2 },
-  "boolean": true,
-  "string": "string",
-  "numeric": 1.2345,
+  "a_boolean": true,
+  "a_string": "string",
+  "a_numeric": 1.2345,
   "deep": { "array": [ 0, 1, 2, 3 , 4 ], "hash": { "0": 0, "1": 1, "2": 2 } },
   "deeper": { "hash": { "array": [ 0, 1, 2, 3 , 4 ] } }
 } // Have a comment after the }

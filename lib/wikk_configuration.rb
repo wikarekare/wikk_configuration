@@ -6,7 +6,7 @@ module WIKK
   # as method calls.
   #  @attr_accessor pjson [Hash] Raw hash created from reading the json file
   class Configuration
-    VERSION = '0.1.4'
+    VERSION = '0.1.6'
 
     attr_accessor :pjson
 
@@ -21,7 +21,7 @@ module WIKK
       else
         @filename = filename
         json = File.read(filename)
-        @pjson = JSON.parse(json)
+        @pjson = JSON.parse(json, allow_comments: true, symbolize_names: true)
       end
     end
 
@@ -32,12 +32,20 @@ module WIKK
     # @param include_private [Boolean]  Extend the test to private methods
     # @return [Boolean] true if the method exists
     def respond_to?(symbol, include_private = false)
-      (@pjson[s = symbol.to_s] != nil) || (s[-1, 1] == '=' && @pjson[s[0..-2]] != nil) || super(symbol, include_private)
+      (@pjson[symbol] != nil) || (@pjson[symbol.to_s.gsub('=', '').to_sym] != nil) || super(symbol, include_private)
     end
 
     # Also need to respond to missing for calls we accept
-    def respond_to_missing?(symbol, *_args)
-      (@pjson[s = symbol.to_s] != nil) || (s[-1, 1] == '=' && @pjson[s[0..-2]] != nil) || super(symbol, include_private)
+    def respond_to_missing?(symbol, include_private = false)
+      (@pjson[symbol] != nil) || (@pjson[symbol.to_s.gsub('=', '').to_sym] != nil) || super(symbol, include_private)
+    end
+
+    def [](key)
+      @pjson[key.to_sym]
+    end
+
+    def []=(key, value)
+      @pjson[key.to_sym] = value
     end
 
     # Default handler to map json configuration names to method names
@@ -48,11 +56,10 @@ module WIKK
     # @param block [Block] Not used, but would be a code block supplied to the method.
     # @return [Object] the data associated with the json name, (hence method name) in the configuration file.
     def method_missing(symbol, *args, &block)
-      s = symbol.to_s
-      if @pjson[s] != nil
-        return @pjson[s]
-      elsif s[-1, 1] == '=' && @pjson[s[0..-2]]
-        @pjson[s[0..-2]] = args[0]
+      if @pjson[symbol.to_sym] != nil
+        return @pjson[symbol.to_sym]
+      elsif @pjson[(s = symbol.to_s.gsub('=', '').to_sym) ]
+        @pjson[s] = args[0]
       else
         super
       end
