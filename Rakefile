@@ -15,7 +15,7 @@ Hoe.plugin :yard
 
 Hoe.spec 'wikk_configuration' do
   self.readme_file = "README.md"
-  self.developer( "Rob Burrowes","rob@burrowes.org")
+  self.developer( "Rob Burrowes","rob@wikarekare.org")
   self.homepage = 'https://github.com/wikarekare/wikk_configuration'
   remote_rdoc_dir = '' # Release to root
 
