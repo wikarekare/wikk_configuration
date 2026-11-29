@@ -1,4 +1,3 @@
-#!/usr/bin/env rv run ruby
 # -*- ruby -*-
 
 # Hack to add back in has_rdoc until Hoe stops calling it.
