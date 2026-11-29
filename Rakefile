@@ -14,6 +14,7 @@ require 'hoe'
 Hoe.plugin :yard
 
 Hoe.spec 'wikk_configuration' do
+  self.version = "0.1.6"
   self.readme_file = "README.md"
   self.developer( "Rob Burrowes","rob@wikarekare.org")
   self.homepage = 'https://github.com/wikarekare/wikk_configuration'
